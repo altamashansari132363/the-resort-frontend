@@ -54,7 +54,10 @@ const Navbar = () => {
                                     {user.role === 'ROLE_ADMIN' ? (
                                         <li><Link className="dropdown-item" to="/admin/dashboard">Dashboard</Link></li>
                                     ) : (
-                                        <li><Link className="dropdown-item" to="/user/dashboard">Dashboard</Link></li>
+                                        <>
+                                            <li><Link className="dropdown-item" to="/user/dashboard">Dashboard</Link></li>
+                                            <li><Link className="dropdown-item" to="/my-bookings">My Bookings</Link></li>
+                                        </>
                                     )}
                                     <li><hr className="dropdown-divider" /></li>
                                     <li><button className="dropdown-item text-danger" onClick={handleLogout}>Logout</button></li>

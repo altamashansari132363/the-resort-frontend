@@ -17,12 +17,17 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import UserDashboard from './pages/dashboard/UserDashboard';
 import AdminDashboard from './pages/dashboard/AdminDashboard';
+import Payment from './pages/Payment';
+import MyBookings from './pages/MyBookings';
+import ScrollToTop from "./components/ScrollToTop";
+
 
 import './index.css';
 
 function App() {
   return (
     <Router>
+      <ScrollToTop />
       <AuthProvider>
         <div className="d-flex flex-column min-vh-100">
           <Navbar />
@@ -46,6 +51,8 @@ function App() {
               {/* Protected Routes */}
               <Route element={<PrivateRoute requiredRole="ROLE_USER" />}>
                 <Route path="/user/dashboard" element={<UserDashboard />} />
+                <Route path="/payment" element={<Payment />} />
+                <Route path="/my-bookings" element={<MyBookings />} />
               </Route>
 
               <Route element={<PrivateRoute requiredRole="ROLE_ADMIN" />}>
